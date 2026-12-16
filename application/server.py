@@ -1,5 +1,6 @@
 """Local development backend. Secrets are read only from environment variables."""
-import csv, datetime as dt, email.utils, io, json, os, threading, time, urllib.error, urllib.parse, urllib.request, zipfile
+import csv, datetime as dt, email.utils, io, json, os, shutil, threading, time, urllib.error, urllib.parse, urllib.request, zipfile
+from contextlib import contextmanager
 from collections import defaultdict
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -18,6 +19,18 @@ index_lock=threading.Lock(); index_cache={}
 PUBLIC=os.environ.get('APP_MODE','local')=='public'
 PLAN_GATE=threading.BoundedSemaphore(1)
 RATE_PATH=ROOT/'.cache'/'next_request.txt'
+@contextmanager
+def stage(name):
+ start=time.monotonic()
+ print('plan_stage start='+name,flush=True)
+ try:yield
+ finally:
+  try:
+   import resource
+   peak=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+   memory=' peak_rss_kib='+str(peak)
+  except (ImportError,AttributeError):memory=' peak_rss_kib=unavailable'
+  print('plan_stage end='+name+' seconds='+format(time.monotonic()-start,'.3f')+memory,flush=True)
 try:cache['next']=float(RATE_PATH.read_text())
 except (OSError,ValueError):pass
 def save_rate_limit():
@@ -74,23 +87,25 @@ def parse_static(path,dates,route_ids):
    if r['route_id'] not in route_ids:continue
    if r['trip_id'] in trips:dup.add(r['trip_id'])
    trips[r['trip_id']]=r
+  services={t['service_id'] for t in trips.values()}
+  service_dates={s:[d for d in dates if active(s,d)] for s in services}
+  active_dates={tid:service_dates[t['service_id']] for tid,t in trips.items() if tid not in dup}
   stops=defaultdict(list);first={}
   for r in reader('stop_times.txt'):
    tid=r['trip_id']; seq=number(r['stop_sequence'])
-   if tid not in trips or tid in dup or seq is None:continue
-   stops[tid].append(r)
+   if not active_dates.get(tid) or seq is None:continue
+   stops[tid].append((r['stop_sequence'],r['stop_id'],r['arrival_time']))
    if tid not in first or seq<first[tid][0]:first[tid]=(seq,r['departure_time'])
   groups=defaultdict(list); lookup={};ambig=set()
   for tid,items in stops.items():
    t=trips[tid]
-   for d in dates:
-    if not active(t['service_id'],d):continue
+   for d in active_dates[tid]:
     base=origin(d)
-    for r in items:
-     sec=seconds(r['arrival_time']); key=(d,tid,r['stop_sequence'])
-     rec={'route':t['route_id'],'direction':t['direction_id'],'stop':r['stop_id'],'start':first[tid][1],'scheduled':base+sec if sec is not None else None}
+    for sequence,stop,arrival in items:
+     sec=seconds(arrival); key=(d,tid,sequence)
+     rec={'route':t['route_id'],'direction':t['direction_id'],'stop':stop,'start':first[tid][1],'scheduled':base+sec if sec is not None else None}
      if key in lookup:ambig.add(key)
-     lookup[key]=rec;groups[(d,t['route_id'],t['direction_id'],r['stop_id'])].append((rec['scheduled'],tid,r['stop_sequence'],rec['start']))
+     lookup[key]=rec;groups[(d,t['route_id'],t['direction_id'],stop)].append((rec['scheduled'],tid,sequence,rec['start']))
   pairs=[]
   for (d,route,direction,stop),visits in groups.items():
    if any(v[0] is None for v in visits):continue
@@ -113,7 +128,8 @@ def calculate(feed,path,route_ids):
  index_key=(str(path),tuple(sorted(dates)),tuple(sorted(route_ids)))
  with index_lock:
   if index_key not in index_cache:
-   index_cache.clear();index_cache[index_key]=parse_static(path,dates,route_ids)
+   index_cache.clear()
+   with stage('static_index'):index_cache[index_key]=parse_static(path,dates,route_ids)
   lookup,pairs,valid_dates=index_cache[index_key]
  candidates={};duplicate=set()
  for entity in feed.get('entity',[]):
@@ -214,18 +230,28 @@ def static_file():
   if cache['static_date']==day and cache['static']:return cache['static']
   folder=ROOT/'.cache';folder.mkdir(exist_ok=True);target=folder/('static_'+day+'.zip')
   if not target.exists():
-   content=get(STATIC,timeout=180)
-   with zipfile.ZipFile(io.BytesIO(content)) as z:
-    if z.testzip() is not None:raise ValueError('Static archive corrupt')
-   temp=target.with_suffix('.tmp');temp.write_bytes(content);temp.replace(target)
+   temp=target.with_suffix('.tmp')
+   try:
+    with stage('static_download'):
+     with urllib.request.urlopen(STATIC,timeout=180) as response,temp.open('wb') as output:shutil.copyfileobj(response,output,length=1024*1024)
+    with stage('static_validate'):
+     with zipfile.ZipFile(temp) as z:
+      if z.testzip() is not None:raise ValueError('Static archive corrupt')
+    temp.replace(target)
+   finally:temp.unlink(missing_ok=True)
   cache.update(static=target,static_date=day);return target
 
 def build_plan():
- rows=sheet_rows(get(SHEET));feed,error,cached=realtime();calculated={};over={};snapshot=None;dates=[];static_error=None
+ with stage('sheet'):rows=sheet_rows(get(SHEET))
+ with stage('realtime'):feed,error,cached=realtime()
+ calculated={};over={};snapshot=None;dates=[];static_error=None
  if feed:
-  try:snapshot,calculated,over,dates=calculate(feed,static_file(),set(HIST))
+  try:
+   with stage('timetable_file'):path=static_file()
+   with stage('matching'):snapshot,calculated,over,dates=calculate(feed,path,set(HIST))
   except Exception:static_error='Timetable matching unavailable; recommendations suspended'
- actual=plan(rows,calculated,snapshot,time.time(),over,False);simulation=plan(rows,calculated,snapshot,time.time(),over,True)
+ with stage('recommendations'):
+  actual=plan(rows,calculated,snapshot,time.time(),over,False);simulation=plan(rows,calculated,snapshot,time.time(),over,True)
  return {'actual':actual,'simulation':simulation,'feed_error':error,'static_error':static_error,'cached':cached,'static_service_dates':dates,'retrieved_at':dt.datetime.now(dt.timezone.utc).isoformat(),'sheet_source':SHEET}
 
 GEMINI_EXPLANATION_INSTRUCTIONS = (

@@ -46,6 +46,16 @@ class Policy(unittest.TestCase):
   self.assertEqual(route['status'],'Intervene Now');self.assertTrue(route['allocated']);self.assertTrue(route['history']['small_sample'])
 
 class Matching(unittest.TestCase):
+ def test_static_download_streams_and_rejects_corruption(self):
+  with tempfile.TemporaryDirectory() as d:
+   data=io.BytesIO()
+   with zipfile.ZipFile(data,'w') as z:z.writestr('feed_info.txt','feed_start_date,feed_end_date\n20261201,20261231\n')
+   with patch.object(server,'ROOT',Path(d)),patch.dict(server.cache,{'static':None,'static_date':None}),patch.object(server.urllib.request,'urlopen',return_value=io.BytesIO(data.getvalue())):
+    self.assertTrue(zipfile.is_zipfile(server.static_file()))
+   with patch.object(server,'ROOT',Path(d)/'invalid'),patch.dict(server.cache,{'static':None,'static_date':None}),patch.object(server.urllib.request,'urlopen',return_value=io.BytesIO(b'bad')):
+    (Path(d)/'invalid').mkdir()
+    with self.assertRaises(zipfile.BadZipFile):server.static_file()
+    self.assertFalse(list((Path(d)/'invalid'/'.cache').glob('*.tmp')))
  def test_no_bridging_and_future(self):
   with tempfile.TemporaryDirectory() as d:
    path=Path(d)/'static.zip'
