@@ -1,0 +1,2568 @@
+{
+  "schema_version": "1.0",
+  "source_cutoff_irish": "2026-12-15 22:28:37",
+  "source_reports": [
+    "documentation/08D_final_data_validation.md",
+    "documentation/10C_final_threshold_analysis.md",
+    "documentation/10D_operational_problem_comparison.md"
+  ],
+  "historical_scope": "Original 9 December evening and portions of 15 December 2026; service dates 9, 14 and 15 December. Uneven coverage; predictions, not confirmed arrivals.",
+  "metric_definition": "Distinct scheduled trip pairs with an eligible ordinary future-facing same-snapshot forecast; qualifying numerator meets threshold at any stop or snapshot; pair counted once per route across stops and polls.",
+  "thresholds": {
+    "watch": {
+      "max_predicted_headway_seconds": 300,
+      "min_reduction_pct": 25
+    },
+    "intervene_now": {
+      "max_predicted_headway_seconds": 180,
+      "min_reduction_pct": 50
+    }
+  },
+  "routes": [
+    {
+      "route_id": "1_39A_c_a",
+      "route_name": "39A",
+      "selection_band": "high",
+      "small_sample": false,
+      "eligible_pairs": 221,
+      "watch_pairs": 50,
+      "intervene_pairs": 42,
+      "watch_rate": 0.22624434389140272,
+      "intervene_rate": 0.19004524886877827
+    },
+    {
+      "route_id": "1_E1_a",
+      "route_name": "E1",
+      "selection_band": "high",
+      "small_sample": false,
+      "eligible_pairs": 246,
+      "watch_pairs": 57,
+      "intervene_pairs": 46,
+      "watch_rate": 0.23170731707317074,
+      "intervene_rate": 0.18699186991869918
+    },
+    {
+      "route_id": "1_E2_a",
+      "route_name": "E2",
+      "selection_band": "high",
+      "small_sample": false,
+      "eligible_pairs": 227,
+      "watch_pairs": 41,
+      "intervene_pairs": 32,
+      "watch_rate": 0.18061674008810572,
+      "intervene_rate": 0.14096916299559473
+    },
+    {
+      "route_id": "1_F1_a",
+      "route_name": "F1",
+      "selection_band": "high",
+      "small_sample": false,
+      "eligible_pairs": 156,
+      "watch_pairs": 25,
+      "intervene_pairs": 20,
+      "watch_rate": 0.16025641025641027,
+      "intervene_rate": 0.1282051282051282
+    },
+    {
+      "route_id": "1_37_c_a",
+      "route_name": "37",
+      "selection_band": "medium",
+      "small_sample": false,
+      "eligible_pairs": 101,
+      "watch_pairs": 14,
+      "intervene_pairs": 12,
+      "watch_rate": 0.13861386138613863,
+      "intervene_rate": 0.1188118811881188
+    },
+    {
+      "route_id": "1_14_c_a",
+      "route_name": "14",
+      "selection_band": "medium",
+      "small_sample": false,
+      "eligible_pairs": 160,
+      "watch_pairs": 21,
+      "intervene_pairs": 17,
+      "watch_rate": 0.13125,
+      "intervene_rate": 0.10625
+    },
+    {
+      "route_id": "1_27_c_a",
+      "route_name": "27",
+      "selection_band": "medium",
+      "small_sample": false,
+      "eligible_pairs": 191,
+      "watch_pairs": 28,
+      "intervene_pairs": 20,
+      "watch_rate": 0.14659685863874344,
+      "intervene_rate": 0.10471204188481675
+    },
+    {
+      "route_id": "1_15_c_a",
+      "route_name": "15",
+      "selection_band": "medium",
+      "small_sample": false,
+      "eligible_pairs": 212,
+      "watch_pairs": 25,
+      "intervene_pairs": 20,
+      "watch_rate": 0.1179245283018868,
+      "intervene_rate": 0.09433962264150944
+    },
+    {
+      "route_id": "1_130_c_a",
+      "route_name": "130",
+      "selection_band": "low",
+      "small_sample": false,
+      "eligible_pairs": 148,
+      "watch_pairs": 2,
+      "intervene_pairs": 1,
+      "watch_rate": 0.013513513513513514,
+      "intervene_rate": 0.006756756756756757
+    },
+    {
+      "route_id": "1_23_a",
+      "route_name": "23",
+      "selection_band": "low",
+      "small_sample": false,
+      "eligible_pairs": 103,
+      "watch_pairs": 3,
+      "intervene_pairs": 1,
+      "watch_rate": 0.02912621359223301,
+      "intervene_rate": 0.009708737864077669
+    },
+    {
+      "route_id": "1_H1_c_a",
+      "route_name": "H1",
+      "selection_band": "low",
+      "small_sample": false,
+      "eligible_pairs": 121,
+      "watch_pairs": 1,
+      "intervene_pairs": 1,
+      "watch_rate": 0.008264462809917356,
+      "intervene_rate": 0.008264462809917356
+    },
+    {
+      "route_id": "1_L25",
+      "route_name": "L25",
+      "selection_band": "low",
+      "small_sample": false,
+      "eligible_pairs": 131,
+      "watch_pairs": 2,
+      "intervene_pairs": 0,
+      "watch_rate": 0.015267175572519083,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_43_c_a",
+      "route_name": "43",
+      "selection_band": "additional_small_sample",
+      "small_sample": true,
+      "eligible_pairs": 39,
+      "watch_pairs": 2,
+      "intervene_pairs": 2,
+      "watch_rate": 0.05128205128205128,
+      "intervene_rate": 0.05128205128205128
+    }
+  ],
+  "hourly_scope": "All eligible routes, grouped by date and Irish feed-snapshot hour, deduplicated pair within hour; hours overlap and omitted hours have no eligible coverage.",
+  "hourly_all_routes": [
+    {
+      "snapshot_hour_irish": "2026-12-09 19:00",
+      "eligible_pairs": 397,
+      "watch_pairs": 7,
+      "intervene_pairs": 6,
+      "watch_rate": 0.017632241813602016,
+      "intervene_rate": 0.015113350125944584
+    },
+    {
+      "snapshot_hour_irish": "2026-12-09 20:00",
+      "eligible_pairs": 511,
+      "watch_pairs": 4,
+      "intervene_pairs": 3,
+      "watch_rate": 0.007827788649706457,
+      "intervene_rate": 0.005870841487279843
+    },
+    {
+      "snapshot_hour_irish": "2026-12-15 00:00",
+      "eligible_pairs": 45,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "snapshot_hour_irish": "2026-12-15 01:00",
+      "eligible_pairs": 52,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "snapshot_hour_irish": "2026-12-15 02:00",
+      "eligible_pairs": 23,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "snapshot_hour_irish": "2026-12-15 07:00",
+      "eligible_pairs": 378,
+      "watch_pairs": 4,
+      "intervene_pairs": 4,
+      "watch_rate": 0.010582010582010581,
+      "intervene_rate": 0.010582010582010581
+    },
+    {
+      "snapshot_hour_irish": "2026-12-15 08:00",
+      "eligible_pairs": 833,
+      "watch_pairs": 47,
+      "intervene_pairs": 37,
+      "watch_rate": 0.056422569027611044,
+      "intervene_rate": 0.04441776710684274
+    },
+    {
+      "snapshot_hour_irish": "2026-12-15 09:00",
+      "eligible_pairs": 732,
+      "watch_pairs": 62,
+      "intervene_pairs": 54,
+      "watch_rate": 0.08469945355191257,
+      "intervene_rate": 0.07377049180327869
+    },
+    {
+      "snapshot_hour_irish": "2026-12-15 10:00",
+      "eligible_pairs": 697,
+      "watch_pairs": 22,
+      "intervene_pairs": 21,
+      "watch_rate": 0.03156384505021521,
+      "intervene_rate": 0.03012912482065997
+    },
+    {
+      "snapshot_hour_irish": "2026-12-15 11:00",
+      "eligible_pairs": 707,
+      "watch_pairs": 19,
+      "intervene_pairs": 15,
+      "watch_rate": 0.026874115983026876,
+      "intervene_rate": 0.021216407355021217
+    },
+    {
+      "snapshot_hour_irish": "2026-12-15 12:00",
+      "eligible_pairs": 738,
+      "watch_pairs": 22,
+      "intervene_pairs": 19,
+      "watch_rate": 0.02981029810298103,
+      "intervene_rate": 0.025745257452574527
+    },
+    {
+      "snapshot_hour_irish": "2026-12-15 13:00",
+      "eligible_pairs": 740,
+      "watch_pairs": 15,
+      "intervene_pairs": 13,
+      "watch_rate": 0.02027027027027027,
+      "intervene_rate": 0.01756756756756757
+    },
+    {
+      "snapshot_hour_irish": "2026-12-15 14:00",
+      "eligible_pairs": 776,
+      "watch_pairs": 29,
+      "intervene_pairs": 19,
+      "watch_rate": 0.037371134020618556,
+      "intervene_rate": 0.024484536082474227
+    },
+    {
+      "snapshot_hour_irish": "2026-12-15 15:00",
+      "eligible_pairs": 860,
+      "watch_pairs": 36,
+      "intervene_pairs": 27,
+      "watch_rate": 0.04186046511627907,
+      "intervene_rate": 0.031395348837209305
+    },
+    {
+      "snapshot_hour_irish": "2026-12-15 16:00",
+      "eligible_pairs": 934,
+      "watch_pairs": 57,
+      "intervene_pairs": 43,
+      "watch_rate": 0.061027837259100645,
+      "intervene_rate": 0.046038543897216275
+    },
+    {
+      "snapshot_hour_irish": "2026-12-15 17:00",
+      "eligible_pairs": 832,
+      "watch_pairs": 101,
+      "intervene_pairs": 81,
+      "watch_rate": 0.12139423076923077,
+      "intervene_rate": 0.09735576923076923
+    },
+    {
+      "snapshot_hour_irish": "2026-12-15 18:00",
+      "eligible_pairs": 657,
+      "watch_pairs": 70,
+      "intervene_pairs": 57,
+      "watch_rate": 0.106544901065449,
+      "intervene_rate": 0.0867579908675799
+    },
+    {
+      "snapshot_hour_irish": "2026-12-15 19:00",
+      "eligible_pairs": 593,
+      "watch_pairs": 23,
+      "intervene_pairs": 20,
+      "watch_rate": 0.0387858347386172,
+      "intervene_rate": 0.03372681281618887
+    },
+    {
+      "snapshot_hour_irish": "2026-12-15 20:00",
+      "eligible_pairs": 603,
+      "watch_pairs": 7,
+      "intervene_pairs": 6,
+      "watch_rate": 0.011608623548922056,
+      "intervene_rate": 0.009950248756218905
+    },
+    {
+      "snapshot_hour_irish": "2026-12-15 21:00",
+      "eligible_pairs": 568,
+      "watch_pairs": 8,
+      "intervene_pairs": 5,
+      "watch_rate": 0.014084507042253521,
+      "intervene_rate": 0.008802816901408451
+    },
+    {
+      "snapshot_hour_irish": "2026-12-15 22:00",
+      "eligible_pairs": 354,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    }
+  ],
+  "hourly_selected_routes": [
+    {
+      "route_id": "1_130_c_a",
+      "snapshot_hour_irish": "2026-12-09 19:00",
+      "eligible_pairs": 6,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_14_c_a",
+      "snapshot_hour_irish": "2026-12-09 19:00",
+      "eligible_pairs": 13,
+      "watch_pairs": 1,
+      "intervene_pairs": 1,
+      "watch_rate": 0.07692307692307693,
+      "intervene_rate": 0.07692307692307693
+    },
+    {
+      "route_id": "1_15_c_a",
+      "snapshot_hour_irish": "2026-12-09 19:00",
+      "eligible_pairs": 12,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_23_a",
+      "snapshot_hour_irish": "2026-12-09 19:00",
+      "eligible_pairs": 9,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_27_c_a",
+      "snapshot_hour_irish": "2026-12-09 19:00",
+      "eligible_pairs": 6,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_37_c_a",
+      "snapshot_hour_irish": "2026-12-09 19:00",
+      "eligible_pairs": 6,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_39A_c_a",
+      "snapshot_hour_irish": "2026-12-09 19:00",
+      "eligible_pairs": 21,
+      "watch_pairs": 1,
+      "intervene_pairs": 0,
+      "watch_rate": 0.047619047619047616,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_43_c_a",
+      "snapshot_hour_irish": "2026-12-09 19:00",
+      "eligible_pairs": 1,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_E1_a",
+      "snapshot_hour_irish": "2026-12-09 19:00",
+      "eligible_pairs": 4,
+      "watch_pairs": 2,
+      "intervene_pairs": 2,
+      "watch_rate": 0.5,
+      "intervene_rate": 0.5
+    },
+    {
+      "route_id": "1_E2_a",
+      "snapshot_hour_irish": "2026-12-09 19:00",
+      "eligible_pairs": 7,
+      "watch_pairs": 1,
+      "intervene_pairs": 1,
+      "watch_rate": 0.14285714285714285,
+      "intervene_rate": 0.14285714285714285
+    },
+    {
+      "route_id": "1_F1_a",
+      "snapshot_hour_irish": "2026-12-09 19:00",
+      "eligible_pairs": 9,
+      "watch_pairs": 1,
+      "intervene_pairs": 1,
+      "watch_rate": 0.1111111111111111,
+      "intervene_rate": 0.1111111111111111
+    },
+    {
+      "route_id": "1_H1_c_a",
+      "snapshot_hour_irish": "2026-12-09 19:00",
+      "eligible_pairs": 11,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_L25",
+      "snapshot_hour_irish": "2026-12-09 19:00",
+      "eligible_pairs": 8,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_130_c_a",
+      "snapshot_hour_irish": "2026-12-09 20:00",
+      "eligible_pairs": 9,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_14_c_a",
+      "snapshot_hour_irish": "2026-12-09 20:00",
+      "eligible_pairs": 20,
+      "watch_pairs": 1,
+      "intervene_pairs": 1,
+      "watch_rate": 0.05,
+      "intervene_rate": 0.05
+    },
+    {
+      "route_id": "1_15_c_a",
+      "snapshot_hour_irish": "2026-12-09 20:00",
+      "eligible_pairs": 15,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_23_a",
+      "snapshot_hour_irish": "2026-12-09 20:00",
+      "eligible_pairs": 9,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_27_c_a",
+      "snapshot_hour_irish": "2026-12-09 20:00",
+      "eligible_pairs": 9,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_37_c_a",
+      "snapshot_hour_irish": "2026-12-09 20:00",
+      "eligible_pairs": 9,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_39A_c_a",
+      "snapshot_hour_irish": "2026-12-09 20:00",
+      "eligible_pairs": 23,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_43_c_a",
+      "snapshot_hour_irish": "2026-12-09 20:00",
+      "eligible_pairs": 1,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_E1_a",
+      "snapshot_hour_irish": "2026-12-09 20:00",
+      "eligible_pairs": 4,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_E2_a",
+      "snapshot_hour_irish": "2026-12-09 20:00",
+      "eligible_pairs": 11,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_F1_a",
+      "snapshot_hour_irish": "2026-12-09 20:00",
+      "eligible_pairs": 11,
+      "watch_pairs": 1,
+      "intervene_pairs": 1,
+      "watch_rate": 0.09090909090909091,
+      "intervene_rate": 0.09090909090909091
+    },
+    {
+      "route_id": "1_H1_c_a",
+      "snapshot_hour_irish": "2026-12-09 20:00",
+      "eligible_pairs": 12,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_L25",
+      "snapshot_hour_irish": "2026-12-09 20:00",
+      "eligible_pairs": 13,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_15_c_a",
+      "snapshot_hour_irish": "2026-12-15 00:00",
+      "eligible_pairs": 5,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_39A_c_a",
+      "snapshot_hour_irish": "2026-12-15 00:00",
+      "eligible_pairs": 5,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_E1_a",
+      "snapshot_hour_irish": "2026-12-15 00:00",
+      "eligible_pairs": 2,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_E2_a",
+      "snapshot_hour_irish": "2026-12-15 00:00",
+      "eligible_pairs": 2,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_F1_a",
+      "snapshot_hour_irish": "2026-12-15 00:00",
+      "eligible_pairs": 2,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_15_c_a",
+      "snapshot_hour_irish": "2026-12-15 01:00",
+      "eligible_pairs": 6,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_39A_c_a",
+      "snapshot_hour_irish": "2026-12-15 01:00",
+      "eligible_pairs": 7,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_E1_a",
+      "snapshot_hour_irish": "2026-12-15 01:00",
+      "eligible_pairs": 3,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_E2_a",
+      "snapshot_hour_irish": "2026-12-15 01:00",
+      "eligible_pairs": 2,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_F1_a",
+      "snapshot_hour_irish": "2026-12-15 01:00",
+      "eligible_pairs": 2,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_15_c_a",
+      "snapshot_hour_irish": "2026-12-15 02:00",
+      "eligible_pairs": 4,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_39A_c_a",
+      "snapshot_hour_irish": "2026-12-15 02:00",
+      "eligible_pairs": 5,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_130_c_a",
+      "snapshot_hour_irish": "2026-12-15 07:00",
+      "eligible_pairs": 10,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_14_c_a",
+      "snapshot_hour_irish": "2026-12-15 07:00",
+      "eligible_pairs": 8,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_15_c_a",
+      "snapshot_hour_irish": "2026-12-15 07:00",
+      "eligible_pairs": 17,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_23_a",
+      "snapshot_hour_irish": "2026-12-15 07:00",
+      "eligible_pairs": 4,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_27_c_a",
+      "snapshot_hour_irish": "2026-12-15 07:00",
+      "eligible_pairs": 11,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_37_c_a",
+      "snapshot_hour_irish": "2026-12-15 07:00",
+      "eligible_pairs": 10,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_39A_c_a",
+      "snapshot_hour_irish": "2026-12-15 07:00",
+      "eligible_pairs": 9,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_43_c_a",
+      "snapshot_hour_irish": "2026-12-15 07:00",
+      "eligible_pairs": 3,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_E1_a",
+      "snapshot_hour_irish": "2026-12-15 07:00",
+      "eligible_pairs": 17,
+      "watch_pairs": 3,
+      "intervene_pairs": 3,
+      "watch_rate": 0.17647058823529413,
+      "intervene_rate": 0.17647058823529413
+    },
+    {
+      "route_id": "1_E2_a",
+      "snapshot_hour_irish": "2026-12-15 07:00",
+      "eligible_pairs": 14,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_F1_a",
+      "snapshot_hour_irish": "2026-12-15 07:00",
+      "eligible_pairs": 11,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_H1_c_a",
+      "snapshot_hour_irish": "2026-12-15 07:00",
+      "eligible_pairs": 4,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_L25",
+      "snapshot_hour_irish": "2026-12-15 07:00",
+      "eligible_pairs": 6,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_130_c_a",
+      "snapshot_hour_irish": "2026-12-15 08:00",
+      "eligible_pairs": 19,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_14_c_a",
+      "snapshot_hour_irish": "2026-12-15 08:00",
+      "eligible_pairs": 20,
+      "watch_pairs": 2,
+      "intervene_pairs": 2,
+      "watch_rate": 0.1,
+      "intervene_rate": 0.1
+    },
+    {
+      "route_id": "1_15_c_a",
+      "snapshot_hour_irish": "2026-12-15 08:00",
+      "eligible_pairs": 30,
+      "watch_pairs": 6,
+      "intervene_pairs": 5,
+      "watch_rate": 0.2,
+      "intervene_rate": 0.16666666666666666
+    },
+    {
+      "route_id": "1_23_a",
+      "snapshot_hour_irish": "2026-12-15 08:00",
+      "eligible_pairs": 11,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_27_c_a",
+      "snapshot_hour_irish": "2026-12-15 08:00",
+      "eligible_pairs": 23,
+      "watch_pairs": 2,
+      "intervene_pairs": 2,
+      "watch_rate": 0.08695652173913043,
+      "intervene_rate": 0.08695652173913043
+    },
+    {
+      "route_id": "1_37_c_a",
+      "snapshot_hour_irish": "2026-12-15 08:00",
+      "eligible_pairs": 14,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_39A_c_a",
+      "snapshot_hour_irish": "2026-12-15 08:00",
+      "eligible_pairs": 26,
+      "watch_pairs": 3,
+      "intervene_pairs": 3,
+      "watch_rate": 0.11538461538461539,
+      "intervene_rate": 0.11538461538461539
+    },
+    {
+      "route_id": "1_43_c_a",
+      "snapshot_hour_irish": "2026-12-15 08:00",
+      "eligible_pairs": 6,
+      "watch_pairs": 1,
+      "intervene_pairs": 1,
+      "watch_rate": 0.16666666666666666,
+      "intervene_rate": 0.16666666666666666
+    },
+    {
+      "route_id": "1_E1_a",
+      "snapshot_hour_irish": "2026-12-15 08:00",
+      "eligible_pairs": 33,
+      "watch_pairs": 8,
+      "intervene_pairs": 6,
+      "watch_rate": 0.24242424242424243,
+      "intervene_rate": 0.18181818181818182
+    },
+    {
+      "route_id": "1_E2_a",
+      "snapshot_hour_irish": "2026-12-15 08:00",
+      "eligible_pairs": 30,
+      "watch_pairs": 5,
+      "intervene_pairs": 3,
+      "watch_rate": 0.16666666666666666,
+      "intervene_rate": 0.1
+    },
+    {
+      "route_id": "1_F1_a",
+      "snapshot_hour_irish": "2026-12-15 08:00",
+      "eligible_pairs": 19,
+      "watch_pairs": 3,
+      "intervene_pairs": 2,
+      "watch_rate": 0.15789473684210525,
+      "intervene_rate": 0.10526315789473684
+    },
+    {
+      "route_id": "1_H1_c_a",
+      "snapshot_hour_irish": "2026-12-15 08:00",
+      "eligible_pairs": 7,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_L25",
+      "snapshot_hour_irish": "2026-12-15 08:00",
+      "eligible_pairs": 14,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_130_c_a",
+      "snapshot_hour_irish": "2026-12-15 09:00",
+      "eligible_pairs": 19,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_14_c_a",
+      "snapshot_hour_irish": "2026-12-15 09:00",
+      "eligible_pairs": 15,
+      "watch_pairs": 2,
+      "intervene_pairs": 2,
+      "watch_rate": 0.13333333333333333,
+      "intervene_rate": 0.13333333333333333
+    },
+    {
+      "route_id": "1_15_c_a",
+      "snapshot_hour_irish": "2026-12-15 09:00",
+      "eligible_pairs": 24,
+      "watch_pairs": 5,
+      "intervene_pairs": 5,
+      "watch_rate": 0.20833333333333334,
+      "intervene_rate": 0.20833333333333334
+    },
+    {
+      "route_id": "1_23_a",
+      "snapshot_hour_irish": "2026-12-15 09:00",
+      "eligible_pairs": 11,
+      "watch_pairs": 1,
+      "intervene_pairs": 0,
+      "watch_rate": 0.09090909090909091,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_27_c_a",
+      "snapshot_hour_irish": "2026-12-15 09:00",
+      "eligible_pairs": 27,
+      "watch_pairs": 6,
+      "intervene_pairs": 3,
+      "watch_rate": 0.2222222222222222,
+      "intervene_rate": 0.1111111111111111
+    },
+    {
+      "route_id": "1_37_c_a",
+      "snapshot_hour_irish": "2026-12-15 09:00",
+      "eligible_pairs": 12,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_39A_c_a",
+      "snapshot_hour_irish": "2026-12-15 09:00",
+      "eligible_pairs": 25,
+      "watch_pairs": 8,
+      "intervene_pairs": 8,
+      "watch_rate": 0.32,
+      "intervene_rate": 0.32
+    },
+    {
+      "route_id": "1_43_c_a",
+      "snapshot_hour_irish": "2026-12-15 09:00",
+      "eligible_pairs": 3,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_E1_a",
+      "snapshot_hour_irish": "2026-12-15 09:00",
+      "eligible_pairs": 27,
+      "watch_pairs": 6,
+      "intervene_pairs": 6,
+      "watch_rate": 0.2222222222222222,
+      "intervene_rate": 0.2222222222222222
+    },
+    {
+      "route_id": "1_E2_a",
+      "snapshot_hour_irish": "2026-12-15 09:00",
+      "eligible_pairs": 28,
+      "watch_pairs": 5,
+      "intervene_pairs": 4,
+      "watch_rate": 0.17857142857142858,
+      "intervene_rate": 0.14285714285714285
+    },
+    {
+      "route_id": "1_F1_a",
+      "snapshot_hour_irish": "2026-12-15 09:00",
+      "eligible_pairs": 18,
+      "watch_pairs": 4,
+      "intervene_pairs": 3,
+      "watch_rate": 0.2222222222222222,
+      "intervene_rate": 0.16666666666666666
+    },
+    {
+      "route_id": "1_H1_c_a",
+      "snapshot_hour_irish": "2026-12-15 09:00",
+      "eligible_pairs": 8,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_L25",
+      "snapshot_hour_irish": "2026-12-15 09:00",
+      "eligible_pairs": 15,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_130_c_a",
+      "snapshot_hour_irish": "2026-12-15 10:00",
+      "eligible_pairs": 18,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_14_c_a",
+      "snapshot_hour_irish": "2026-12-15 10:00",
+      "eligible_pairs": 20,
+      "watch_pairs": 1,
+      "intervene_pairs": 1,
+      "watch_rate": 0.05,
+      "intervene_rate": 0.05
+    },
+    {
+      "route_id": "1_15_c_a",
+      "snapshot_hour_irish": "2026-12-15 10:00",
+      "eligible_pairs": 26,
+      "watch_pairs": 2,
+      "intervene_pairs": 2,
+      "watch_rate": 0.07692307692307693,
+      "intervene_rate": 0.07692307692307693
+    },
+    {
+      "route_id": "1_23_a",
+      "snapshot_hour_irish": "2026-12-15 10:00",
+      "eligible_pairs": 11,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_27_c_a",
+      "snapshot_hour_irish": "2026-12-15 10:00",
+      "eligible_pairs": 22,
+      "watch_pairs": 1,
+      "intervene_pairs": 1,
+      "watch_rate": 0.045454545454545456,
+      "intervene_rate": 0.045454545454545456
+    },
+    {
+      "route_id": "1_37_c_a",
+      "snapshot_hour_irish": "2026-12-15 10:00",
+      "eligible_pairs": 9,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_39A_c_a",
+      "snapshot_hour_irish": "2026-12-15 10:00",
+      "eligible_pairs": 23,
+      "watch_pairs": 3,
+      "intervene_pairs": 3,
+      "watch_rate": 0.13043478260869565,
+      "intervene_rate": 0.13043478260869565
+    },
+    {
+      "route_id": "1_43_c_a",
+      "snapshot_hour_irish": "2026-12-15 10:00",
+      "eligible_pairs": 3,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_E1_a",
+      "snapshot_hour_irish": "2026-12-15 10:00",
+      "eligible_pairs": 13,
+      "watch_pairs": 3,
+      "intervene_pairs": 3,
+      "watch_rate": 0.23076923076923078,
+      "intervene_rate": 0.23076923076923078
+    },
+    {
+      "route_id": "1_E2_a",
+      "snapshot_hour_irish": "2026-12-15 10:00",
+      "eligible_pairs": 24,
+      "watch_pairs": 3,
+      "intervene_pairs": 3,
+      "watch_rate": 0.125,
+      "intervene_rate": 0.125
+    },
+    {
+      "route_id": "1_F1_a",
+      "snapshot_hour_irish": "2026-12-15 10:00",
+      "eligible_pairs": 16,
+      "watch_pairs": 2,
+      "intervene_pairs": 2,
+      "watch_rate": 0.125,
+      "intervene_rate": 0.125
+    },
+    {
+      "route_id": "1_H1_c_a",
+      "snapshot_hour_irish": "2026-12-15 10:00",
+      "eligible_pairs": 14,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_L25",
+      "snapshot_hour_irish": "2026-12-15 10:00",
+      "eligible_pairs": 15,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_130_c_a",
+      "snapshot_hour_irish": "2026-12-15 11:00",
+      "eligible_pairs": 19,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_14_c_a",
+      "snapshot_hour_irish": "2026-12-15 11:00",
+      "eligible_pairs": 16,
+      "watch_pairs": 2,
+      "intervene_pairs": 1,
+      "watch_rate": 0.125,
+      "intervene_rate": 0.0625
+    },
+    {
+      "route_id": "1_15_c_a",
+      "snapshot_hour_irish": "2026-12-15 11:00",
+      "eligible_pairs": 23,
+      "watch_pairs": 2,
+      "intervene_pairs": 2,
+      "watch_rate": 0.08695652173913043,
+      "intervene_rate": 0.08695652173913043
+    },
+    {
+      "route_id": "1_23_a",
+      "snapshot_hour_irish": "2026-12-15 11:00",
+      "eligible_pairs": 11,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_27_c_a",
+      "snapshot_hour_irish": "2026-12-15 11:00",
+      "eligible_pairs": 22,
+      "watch_pairs": 2,
+      "intervene_pairs": 1,
+      "watch_rate": 0.09090909090909091,
+      "intervene_rate": 0.045454545454545456
+    },
+    {
+      "route_id": "1_37_c_a",
+      "snapshot_hour_irish": "2026-12-15 11:00",
+      "eligible_pairs": 10,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_39A_c_a",
+      "snapshot_hour_irish": "2026-12-15 11:00",
+      "eligible_pairs": 25,
+      "watch_pairs": 3,
+      "intervene_pairs": 3,
+      "watch_rate": 0.12,
+      "intervene_rate": 0.12
+    },
+    {
+      "route_id": "1_43_c_a",
+      "snapshot_hour_irish": "2026-12-15 11:00",
+      "eligible_pairs": 3,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_E1_a",
+      "snapshot_hour_irish": "2026-12-15 11:00",
+      "eligible_pairs": 21,
+      "watch_pairs": 2,
+      "intervene_pairs": 1,
+      "watch_rate": 0.09523809523809523,
+      "intervene_rate": 0.047619047619047616
+    },
+    {
+      "route_id": "1_E2_a",
+      "snapshot_hour_irish": "2026-12-15 11:00",
+      "eligible_pairs": 23,
+      "watch_pairs": 2,
+      "intervene_pairs": 2,
+      "watch_rate": 0.08695652173913043,
+      "intervene_rate": 0.08695652173913043
+    },
+    {
+      "route_id": "1_F1_a",
+      "snapshot_hour_irish": "2026-12-15 11:00",
+      "eligible_pairs": 17,
+      "watch_pairs": 2,
+      "intervene_pairs": 2,
+      "watch_rate": 0.11764705882352941,
+      "intervene_rate": 0.11764705882352941
+    },
+    {
+      "route_id": "1_H1_c_a",
+      "snapshot_hour_irish": "2026-12-15 11:00",
+      "eligible_pairs": 11,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_L25",
+      "snapshot_hour_irish": "2026-12-15 11:00",
+      "eligible_pairs": 13,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_130_c_a",
+      "snapshot_hour_irish": "2026-12-15 12:00",
+      "eligible_pairs": 19,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_14_c_a",
+      "snapshot_hour_irish": "2026-12-15 12:00",
+      "eligible_pairs": 19,
+      "watch_pairs": 1,
+      "intervene_pairs": 1,
+      "watch_rate": 0.05263157894736842,
+      "intervene_rate": 0.05263157894736842
+    },
+    {
+      "route_id": "1_15_c_a",
+      "snapshot_hour_irish": "2026-12-15 12:00",
+      "eligible_pairs": 22,
+      "watch_pairs": 2,
+      "intervene_pairs": 1,
+      "watch_rate": 0.09090909090909091,
+      "intervene_rate": 0.045454545454545456
+    },
+    {
+      "route_id": "1_23_a",
+      "snapshot_hour_irish": "2026-12-15 12:00",
+      "eligible_pairs": 10,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_27_c_a",
+      "snapshot_hour_irish": "2026-12-15 12:00",
+      "eligible_pairs": 24,
+      "watch_pairs": 1,
+      "intervene_pairs": 1,
+      "watch_rate": 0.041666666666666664,
+      "intervene_rate": 0.041666666666666664
+    },
+    {
+      "route_id": "1_37_c_a",
+      "snapshot_hour_irish": "2026-12-15 12:00",
+      "eligible_pairs": 11,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_39A_c_a",
+      "snapshot_hour_irish": "2026-12-15 12:00",
+      "eligible_pairs": 25,
+      "watch_pairs": 5,
+      "intervene_pairs": 5,
+      "watch_rate": 0.2,
+      "intervene_rate": 0.2
+    },
+    {
+      "route_id": "1_43_c_a",
+      "snapshot_hour_irish": "2026-12-15 12:00",
+      "eligible_pairs": 4,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_E1_a",
+      "snapshot_hour_irish": "2026-12-15 12:00",
+      "eligible_pairs": 26,
+      "watch_pairs": 4,
+      "intervene_pairs": 4,
+      "watch_rate": 0.15384615384615385,
+      "intervene_rate": 0.15384615384615385
+    },
+    {
+      "route_id": "1_E2_a",
+      "snapshot_hour_irish": "2026-12-15 12:00",
+      "eligible_pairs": 26,
+      "watch_pairs": 3,
+      "intervene_pairs": 3,
+      "watch_rate": 0.11538461538461539,
+      "intervene_rate": 0.11538461538461539
+    },
+    {
+      "route_id": "1_F1_a",
+      "snapshot_hour_irish": "2026-12-15 12:00",
+      "eligible_pairs": 15,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_H1_c_a",
+      "snapshot_hour_irish": "2026-12-15 12:00",
+      "eligible_pairs": 13,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_L25",
+      "snapshot_hour_irish": "2026-12-15 12:00",
+      "eligible_pairs": 12,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_130_c_a",
+      "snapshot_hour_irish": "2026-12-15 13:00",
+      "eligible_pairs": 19,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_14_c_a",
+      "snapshot_hour_irish": "2026-12-15 13:00",
+      "eligible_pairs": 18,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_15_c_a",
+      "snapshot_hour_irish": "2026-12-15 13:00",
+      "eligible_pairs": 23,
+      "watch_pairs": 1,
+      "intervene_pairs": 1,
+      "watch_rate": 0.043478260869565216,
+      "intervene_rate": 0.043478260869565216
+    },
+    {
+      "route_id": "1_23_a",
+      "snapshot_hour_irish": "2026-12-15 13:00",
+      "eligible_pairs": 10,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_27_c_a",
+      "snapshot_hour_irish": "2026-12-15 13:00",
+      "eligible_pairs": 29,
+      "watch_pairs": 1,
+      "intervene_pairs": 1,
+      "watch_rate": 0.034482758620689655,
+      "intervene_rate": 0.034482758620689655
+    },
+    {
+      "route_id": "1_37_c_a",
+      "snapshot_hour_irish": "2026-12-15 13:00",
+      "eligible_pairs": 11,
+      "watch_pairs": 1,
+      "intervene_pairs": 0,
+      "watch_rate": 0.09090909090909091,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_39A_c_a",
+      "snapshot_hour_irish": "2026-12-15 13:00",
+      "eligible_pairs": 25,
+      "watch_pairs": 5,
+      "intervene_pairs": 5,
+      "watch_rate": 0.2,
+      "intervene_rate": 0.2
+    },
+    {
+      "route_id": "1_43_c_a",
+      "snapshot_hour_irish": "2026-12-15 13:00",
+      "eligible_pairs": 5,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_E1_a",
+      "snapshot_hour_irish": "2026-12-15 13:00",
+      "eligible_pairs": 32,
+      "watch_pairs": 1,
+      "intervene_pairs": 1,
+      "watch_rate": 0.03125,
+      "intervene_rate": 0.03125
+    },
+    {
+      "route_id": "1_E2_a",
+      "snapshot_hour_irish": "2026-12-15 13:00",
+      "eligible_pairs": 28,
+      "watch_pairs": 1,
+      "intervene_pairs": 1,
+      "watch_rate": 0.03571428571428571,
+      "intervene_rate": 0.03571428571428571
+    },
+    {
+      "route_id": "1_F1_a",
+      "snapshot_hour_irish": "2026-12-15 13:00",
+      "eligible_pairs": 18,
+      "watch_pairs": 1,
+      "intervene_pairs": 1,
+      "watch_rate": 0.05555555555555555,
+      "intervene_rate": 0.05555555555555555
+    },
+    {
+      "route_id": "1_H1_c_a",
+      "snapshot_hour_irish": "2026-12-15 13:00",
+      "eligible_pairs": 12,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_L25",
+      "snapshot_hour_irish": "2026-12-15 13:00",
+      "eligible_pairs": 10,
+      "watch_pairs": 1,
+      "intervene_pairs": 0,
+      "watch_rate": 0.1,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_130_c_a",
+      "snapshot_hour_irish": "2026-12-15 14:00",
+      "eligible_pairs": 18,
+      "watch_pairs": 1,
+      "intervene_pairs": 0,
+      "watch_rate": 0.05555555555555555,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_14_c_a",
+      "snapshot_hour_irish": "2026-12-15 14:00",
+      "eligible_pairs": 19,
+      "watch_pairs": 3,
+      "intervene_pairs": 3,
+      "watch_rate": 0.15789473684210525,
+      "intervene_rate": 0.15789473684210525
+    },
+    {
+      "route_id": "1_15_c_a",
+      "snapshot_hour_irish": "2026-12-15 14:00",
+      "eligible_pairs": 23,
+      "watch_pairs": 1,
+      "intervene_pairs": 1,
+      "watch_rate": 0.043478260869565216,
+      "intervene_rate": 0.043478260869565216
+    },
+    {
+      "route_id": "1_23_a",
+      "snapshot_hour_irish": "2026-12-15 14:00",
+      "eligible_pairs": 10,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_27_c_a",
+      "snapshot_hour_irish": "2026-12-15 14:00",
+      "eligible_pairs": 30,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_37_c_a",
+      "snapshot_hour_irish": "2026-12-15 14:00",
+      "eligible_pairs": 11,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_39A_c_a",
+      "snapshot_hour_irish": "2026-12-15 14:00",
+      "eligible_pairs": 23,
+      "watch_pairs": 4,
+      "intervene_pairs": 2,
+      "watch_rate": 0.17391304347826086,
+      "intervene_rate": 0.08695652173913043
+    },
+    {
+      "route_id": "1_43_c_a",
+      "snapshot_hour_irish": "2026-12-15 14:00",
+      "eligible_pairs": 5,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_E1_a",
+      "snapshot_hour_irish": "2026-12-15 14:00",
+      "eligible_pairs": 42,
+      "watch_pairs": 5,
+      "intervene_pairs": 2,
+      "watch_rate": 0.11904761904761904,
+      "intervene_rate": 0.047619047619047616
+    },
+    {
+      "route_id": "1_E2_a",
+      "snapshot_hour_irish": "2026-12-15 14:00",
+      "eligible_pairs": 31,
+      "watch_pairs": 3,
+      "intervene_pairs": 1,
+      "watch_rate": 0.0967741935483871,
+      "intervene_rate": 0.03225806451612903
+    },
+    {
+      "route_id": "1_F1_a",
+      "snapshot_hour_irish": "2026-12-15 14:00",
+      "eligible_pairs": 14,
+      "watch_pairs": 1,
+      "intervene_pairs": 1,
+      "watch_rate": 0.07142857142857142,
+      "intervene_rate": 0.07142857142857142
+    },
+    {
+      "route_id": "1_H1_c_a",
+      "snapshot_hour_irish": "2026-12-15 14:00",
+      "eligible_pairs": 10,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_L25",
+      "snapshot_hour_irish": "2026-12-15 14:00",
+      "eligible_pairs": 11,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_130_c_a",
+      "snapshot_hour_irish": "2026-12-15 15:00",
+      "eligible_pairs": 18,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_14_c_a",
+      "snapshot_hour_irish": "2026-12-15 15:00",
+      "eligible_pairs": 22,
+      "watch_pairs": 1,
+      "intervene_pairs": 1,
+      "watch_rate": 0.045454545454545456,
+      "intervene_rate": 0.045454545454545456
+    },
+    {
+      "route_id": "1_15_c_a",
+      "snapshot_hour_irish": "2026-12-15 15:00",
+      "eligible_pairs": 28,
+      "watch_pairs": 4,
+      "intervene_pairs": 3,
+      "watch_rate": 0.14285714285714285,
+      "intervene_rate": 0.10714285714285714
+    },
+    {
+      "route_id": "1_23_a",
+      "snapshot_hour_irish": "2026-12-15 15:00",
+      "eligible_pairs": 10,
+      "watch_pairs": 1,
+      "intervene_pairs": 0,
+      "watch_rate": 0.1,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_27_c_a",
+      "snapshot_hour_irish": "2026-12-15 15:00",
+      "eligible_pairs": 30,
+      "watch_pairs": 5,
+      "intervene_pairs": 3,
+      "watch_rate": 0.16666666666666666,
+      "intervene_rate": 0.1
+    },
+    {
+      "route_id": "1_37_c_a",
+      "snapshot_hour_irish": "2026-12-15 15:00",
+      "eligible_pairs": 12,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_39A_c_a",
+      "snapshot_hour_irish": "2026-12-15 15:00",
+      "eligible_pairs": 33,
+      "watch_pairs": 4,
+      "intervene_pairs": 4,
+      "watch_rate": 0.12121212121212122,
+      "intervene_rate": 0.12121212121212122
+    },
+    {
+      "route_id": "1_43_c_a",
+      "snapshot_hour_irish": "2026-12-15 15:00",
+      "eligible_pairs": 8,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_E1_a",
+      "snapshot_hour_irish": "2026-12-15 15:00",
+      "eligible_pairs": 52,
+      "watch_pairs": 8,
+      "intervene_pairs": 7,
+      "watch_rate": 0.15384615384615385,
+      "intervene_rate": 0.1346153846153846
+    },
+    {
+      "route_id": "1_E2_a",
+      "snapshot_hour_irish": "2026-12-15 15:00",
+      "eligible_pairs": 38,
+      "watch_pairs": 6,
+      "intervene_pairs": 3,
+      "watch_rate": 0.15789473684210525,
+      "intervene_rate": 0.07894736842105263
+    },
+    {
+      "route_id": "1_F1_a",
+      "snapshot_hour_irish": "2026-12-15 15:00",
+      "eligible_pairs": 24,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_H1_c_a",
+      "snapshot_hour_irish": "2026-12-15 15:00",
+      "eligible_pairs": 10,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_L25",
+      "snapshot_hour_irish": "2026-12-15 15:00",
+      "eligible_pairs": 13,
+      "watch_pairs": 1,
+      "intervene_pairs": 0,
+      "watch_rate": 0.07692307692307693,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_130_c_a",
+      "snapshot_hour_irish": "2026-12-15 16:00",
+      "eligible_pairs": 19,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_14_c_a",
+      "snapshot_hour_irish": "2026-12-15 16:00",
+      "eligible_pairs": 22,
+      "watch_pairs": 1,
+      "intervene_pairs": 0,
+      "watch_rate": 0.045454545454545456,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_15_c_a",
+      "snapshot_hour_irish": "2026-12-15 16:00",
+      "eligible_pairs": 22,
+      "watch_pairs": 1,
+      "intervene_pairs": 1,
+      "watch_rate": 0.045454545454545456,
+      "intervene_rate": 0.045454545454545456
+    },
+    {
+      "route_id": "1_23_a",
+      "snapshot_hour_irish": "2026-12-15 16:00",
+      "eligible_pairs": 11,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_27_c_a",
+      "snapshot_hour_irish": "2026-12-15 16:00",
+      "eligible_pairs": 37,
+      "watch_pairs": 4,
+      "intervene_pairs": 1,
+      "watch_rate": 0.10810810810810811,
+      "intervene_rate": 0.02702702702702703
+    },
+    {
+      "route_id": "1_37_c_a",
+      "snapshot_hour_irish": "2026-12-15 16:00",
+      "eligible_pairs": 16,
+      "watch_pairs": 2,
+      "intervene_pairs": 2,
+      "watch_rate": 0.125,
+      "intervene_rate": 0.125
+    },
+    {
+      "route_id": "1_39A_c_a",
+      "snapshot_hour_irish": "2026-12-15 16:00",
+      "eligible_pairs": 33,
+      "watch_pairs": 7,
+      "intervene_pairs": 6,
+      "watch_rate": 0.21212121212121213,
+      "intervene_rate": 0.18181818181818182
+    },
+    {
+      "route_id": "1_43_c_a",
+      "snapshot_hour_irish": "2026-12-15 16:00",
+      "eligible_pairs": 5,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_E1_a",
+      "snapshot_hour_irish": "2026-12-15 16:00",
+      "eligible_pairs": 53,
+      "watch_pairs": 4,
+      "intervene_pairs": 3,
+      "watch_rate": 0.07547169811320754,
+      "intervene_rate": 0.05660377358490566
+    },
+    {
+      "route_id": "1_E2_a",
+      "snapshot_hour_irish": "2026-12-15 16:00",
+      "eligible_pairs": 36,
+      "watch_pairs": 7,
+      "intervene_pairs": 6,
+      "watch_rate": 0.19444444444444445,
+      "intervene_rate": 0.16666666666666666
+    },
+    {
+      "route_id": "1_F1_a",
+      "snapshot_hour_irish": "2026-12-15 16:00",
+      "eligible_pairs": 28,
+      "watch_pairs": 4,
+      "intervene_pairs": 3,
+      "watch_rate": 0.14285714285714285,
+      "intervene_rate": 0.10714285714285714
+    },
+    {
+      "route_id": "1_H1_c_a",
+      "snapshot_hour_irish": "2026-12-15 16:00",
+      "eligible_pairs": 11,
+      "watch_pairs": 1,
+      "intervene_pairs": 1,
+      "watch_rate": 0.09090909090909091,
+      "intervene_rate": 0.09090909090909091
+    },
+    {
+      "route_id": "1_L25",
+      "snapshot_hour_irish": "2026-12-15 16:00",
+      "eligible_pairs": 13,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_130_c_a",
+      "snapshot_hour_irish": "2026-12-15 17:00",
+      "eligible_pairs": 19,
+      "watch_pairs": 1,
+      "intervene_pairs": 1,
+      "watch_rate": 0.05263157894736842,
+      "intervene_rate": 0.05263157894736842
+    },
+    {
+      "route_id": "1_14_c_a",
+      "snapshot_hour_irish": "2026-12-15 17:00",
+      "eligible_pairs": 18,
+      "watch_pairs": 5,
+      "intervene_pairs": 3,
+      "watch_rate": 0.2777777777777778,
+      "intervene_rate": 0.16666666666666666
+    },
+    {
+      "route_id": "1_15_c_a",
+      "snapshot_hour_irish": "2026-12-15 17:00",
+      "eligible_pairs": 25,
+      "watch_pairs": 3,
+      "intervene_pairs": 1,
+      "watch_rate": 0.12,
+      "intervene_rate": 0.04
+    },
+    {
+      "route_id": "1_23_a",
+      "snapshot_hour_irish": "2026-12-15 17:00",
+      "eligible_pairs": 10,
+      "watch_pairs": 1,
+      "intervene_pairs": 1,
+      "watch_rate": 0.1,
+      "intervene_rate": 0.1
+    },
+    {
+      "route_id": "1_27_c_a",
+      "snapshot_hour_irish": "2026-12-15 17:00",
+      "eligible_pairs": 25,
+      "watch_pairs": 4,
+      "intervene_pairs": 4,
+      "watch_rate": 0.16,
+      "intervene_rate": 0.16
+    },
+    {
+      "route_id": "1_37_c_a",
+      "snapshot_hour_irish": "2026-12-15 17:00",
+      "eligible_pairs": 18,
+      "watch_pairs": 10,
+      "intervene_pairs": 9,
+      "watch_rate": 0.5555555555555556,
+      "intervene_rate": 0.5
+    },
+    {
+      "route_id": "1_39A_c_a",
+      "snapshot_hour_irish": "2026-12-15 17:00",
+      "eligible_pairs": 28,
+      "watch_pairs": 9,
+      "intervene_pairs": 7,
+      "watch_rate": 0.32142857142857145,
+      "intervene_rate": 0.25
+    },
+    {
+      "route_id": "1_43_c_a",
+      "snapshot_hour_irish": "2026-12-15 17:00",
+      "eligible_pairs": 4,
+      "watch_pairs": 1,
+      "intervene_pairs": 1,
+      "watch_rate": 0.25,
+      "intervene_rate": 0.25
+    },
+    {
+      "route_id": "1_E1_a",
+      "snapshot_hour_irish": "2026-12-15 17:00",
+      "eligible_pairs": 33,
+      "watch_pairs": 6,
+      "intervene_pairs": 4,
+      "watch_rate": 0.18181818181818182,
+      "intervene_rate": 0.12121212121212122
+    },
+    {
+      "route_id": "1_E2_a",
+      "snapshot_hour_irish": "2026-12-15 17:00",
+      "eligible_pairs": 34,
+      "watch_pairs": 7,
+      "intervene_pairs": 6,
+      "watch_rate": 0.20588235294117646,
+      "intervene_rate": 0.17647058823529413
+    },
+    {
+      "route_id": "1_F1_a",
+      "snapshot_hour_irish": "2026-12-15 17:00",
+      "eligible_pairs": 21,
+      "watch_pairs": 5,
+      "intervene_pairs": 4,
+      "watch_rate": 0.23809523809523808,
+      "intervene_rate": 0.19047619047619047
+    },
+    {
+      "route_id": "1_H1_c_a",
+      "snapshot_hour_irish": "2026-12-15 17:00",
+      "eligible_pairs": 11,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_L25",
+      "snapshot_hour_irish": "2026-12-15 17:00",
+      "eligible_pairs": 12,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_130_c_a",
+      "snapshot_hour_irish": "2026-12-15 18:00",
+      "eligible_pairs": 16,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_14_c_a",
+      "snapshot_hour_irish": "2026-12-15 18:00",
+      "eligible_pairs": 15,
+      "watch_pairs": 3,
+      "intervene_pairs": 2,
+      "watch_rate": 0.2,
+      "intervene_rate": 0.13333333333333333
+    },
+    {
+      "route_id": "1_15_c_a",
+      "snapshot_hour_irish": "2026-12-15 18:00",
+      "eligible_pairs": 18,
+      "watch_pairs": 2,
+      "intervene_pairs": 2,
+      "watch_rate": 0.1111111111111111,
+      "intervene_rate": 0.1111111111111111
+    },
+    {
+      "route_id": "1_23_a",
+      "snapshot_hour_irish": "2026-12-15 18:00",
+      "eligible_pairs": 8,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_27_c_a",
+      "snapshot_hour_irish": "2026-12-15 18:00",
+      "eligible_pairs": 21,
+      "watch_pairs": 3,
+      "intervene_pairs": 2,
+      "watch_rate": 0.14285714285714285,
+      "intervene_rate": 0.09523809523809523
+    },
+    {
+      "route_id": "1_37_c_a",
+      "snapshot_hour_irish": "2026-12-15 18:00",
+      "eligible_pairs": 12,
+      "watch_pairs": 5,
+      "intervene_pairs": 4,
+      "watch_rate": 0.4166666666666667,
+      "intervene_rate": 0.3333333333333333
+    },
+    {
+      "route_id": "1_39A_c_a",
+      "snapshot_hour_irish": "2026-12-15 18:00",
+      "eligible_pairs": 24,
+      "watch_pairs": 8,
+      "intervene_pairs": 5,
+      "watch_rate": 0.3333333333333333,
+      "intervene_rate": 0.20833333333333334
+    },
+    {
+      "route_id": "1_43_c_a",
+      "snapshot_hour_irish": "2026-12-15 18:00",
+      "eligible_pairs": 1,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_E1_a",
+      "snapshot_hour_irish": "2026-12-15 18:00",
+      "eligible_pairs": 21,
+      "watch_pairs": 8,
+      "intervene_pairs": 7,
+      "watch_rate": 0.38095238095238093,
+      "intervene_rate": 0.3333333333333333
+    },
+    {
+      "route_id": "1_E2_a",
+      "snapshot_hour_irish": "2026-12-15 18:00",
+      "eligible_pairs": 22,
+      "watch_pairs": 2,
+      "intervene_pairs": 2,
+      "watch_rate": 0.09090909090909091,
+      "intervene_rate": 0.09090909090909091
+    },
+    {
+      "route_id": "1_F1_a",
+      "snapshot_hour_irish": "2026-12-15 18:00",
+      "eligible_pairs": 15,
+      "watch_pairs": 4,
+      "intervene_pairs": 2,
+      "watch_rate": 0.26666666666666666,
+      "intervene_rate": 0.13333333333333333
+    },
+    {
+      "route_id": "1_H1_c_a",
+      "snapshot_hour_irish": "2026-12-15 18:00",
+      "eligible_pairs": 12,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_L25",
+      "snapshot_hour_irish": "2026-12-15 18:00",
+      "eligible_pairs": 14,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_130_c_a",
+      "snapshot_hour_irish": "2026-12-15 19:00",
+      "eligible_pairs": 12,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_14_c_a",
+      "snapshot_hour_irish": "2026-12-15 19:00",
+      "eligible_pairs": 11,
+      "watch_pairs": 2,
+      "intervene_pairs": 2,
+      "watch_rate": 0.18181818181818182,
+      "intervene_rate": 0.18181818181818182
+    },
+    {
+      "route_id": "1_15_c_a",
+      "snapshot_hour_irish": "2026-12-15 19:00",
+      "eligible_pairs": 18,
+      "watch_pairs": 1,
+      "intervene_pairs": 1,
+      "watch_rate": 0.05555555555555555,
+      "intervene_rate": 0.05555555555555555
+    },
+    {
+      "route_id": "1_23_a",
+      "snapshot_hour_irish": "2026-12-15 19:00",
+      "eligible_pairs": 9,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_27_c_a",
+      "snapshot_hour_irish": "2026-12-15 19:00",
+      "eligible_pairs": 16,
+      "watch_pairs": 3,
+      "intervene_pairs": 2,
+      "watch_rate": 0.1875,
+      "intervene_rate": 0.125
+    },
+    {
+      "route_id": "1_37_c_a",
+      "snapshot_hour_irish": "2026-12-15 19:00",
+      "eligible_pairs": 5,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_39A_c_a",
+      "snapshot_hour_irish": "2026-12-15 19:00",
+      "eligible_pairs": 21,
+      "watch_pairs": 2,
+      "intervene_pairs": 2,
+      "watch_rate": 0.09523809523809523,
+      "intervene_rate": 0.09523809523809523
+    },
+    {
+      "route_id": "1_43_c_a",
+      "snapshot_hour_irish": "2026-12-15 19:00",
+      "eligible_pairs": 1,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_E1_a",
+      "snapshot_hour_irish": "2026-12-15 19:00",
+      "eligible_pairs": 13,
+      "watch_pairs": 3,
+      "intervene_pairs": 2,
+      "watch_rate": 0.23076923076923078,
+      "intervene_rate": 0.15384615384615385
+    },
+    {
+      "route_id": "1_E2_a",
+      "snapshot_hour_irish": "2026-12-15 19:00",
+      "eligible_pairs": 24,
+      "watch_pairs": 1,
+      "intervene_pairs": 1,
+      "watch_rate": 0.041666666666666664,
+      "intervene_rate": 0.041666666666666664
+    },
+    {
+      "route_id": "1_F1_a",
+      "snapshot_hour_irish": "2026-12-15 19:00",
+      "eligible_pairs": 14,
+      "watch_pairs": 1,
+      "intervene_pairs": 1,
+      "watch_rate": 0.07142857142857142,
+      "intervene_rate": 0.07142857142857142
+    },
+    {
+      "route_id": "1_H1_c_a",
+      "snapshot_hour_irish": "2026-12-15 19:00",
+      "eligible_pairs": 14,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_L25",
+      "snapshot_hour_irish": "2026-12-15 19:00",
+      "eligible_pairs": 14,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_130_c_a",
+      "snapshot_hour_irish": "2026-12-15 20:00",
+      "eligible_pairs": 10,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_14_c_a",
+      "snapshot_hour_irish": "2026-12-15 20:00",
+      "eligible_pairs": 13,
+      "watch_pairs": 1,
+      "intervene_pairs": 1,
+      "watch_rate": 0.07692307692307693,
+      "intervene_rate": 0.07692307692307693
+    },
+    {
+      "route_id": "1_15_c_a",
+      "snapshot_hour_irish": "2026-12-15 20:00",
+      "eligible_pairs": 18,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_23_a",
+      "snapshot_hour_irish": "2026-12-15 20:00",
+      "eligible_pairs": 10,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_27_c_a",
+      "snapshot_hour_irish": "2026-12-15 20:00",
+      "eligible_pairs": 13,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_37_c_a",
+      "snapshot_hour_irish": "2026-12-15 20:00",
+      "eligible_pairs": 6,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_39A_c_a",
+      "snapshot_hour_irish": "2026-12-15 20:00",
+      "eligible_pairs": 19,
+      "watch_pairs": 2,
+      "intervene_pairs": 2,
+      "watch_rate": 0.10526315789473684,
+      "intervene_rate": 0.10526315789473684
+    },
+    {
+      "route_id": "1_43_c_a",
+      "snapshot_hour_irish": "2026-12-15 20:00",
+      "eligible_pairs": 3,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_E1_a",
+      "snapshot_hour_irish": "2026-12-15 20:00",
+      "eligible_pairs": 14,
+      "watch_pairs": 1,
+      "intervene_pairs": 1,
+      "watch_rate": 0.07142857142857142,
+      "intervene_rate": 0.07142857142857142
+    },
+    {
+      "route_id": "1_E2_a",
+      "snapshot_hour_irish": "2026-12-15 20:00",
+      "eligible_pairs": 29,
+      "watch_pairs": 2,
+      "intervene_pairs": 2,
+      "watch_rate": 0.06896551724137931,
+      "intervene_rate": 0.06896551724137931
+    },
+    {
+      "route_id": "1_F1_a",
+      "snapshot_hour_irish": "2026-12-15 20:00",
+      "eligible_pairs": 14,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_H1_c_a",
+      "snapshot_hour_irish": "2026-12-15 20:00",
+      "eligible_pairs": 12,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_L25",
+      "snapshot_hour_irish": "2026-12-15 20:00",
+      "eligible_pairs": 16,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_130_c_a",
+      "snapshot_hour_irish": "2026-12-15 21:00",
+      "eligible_pairs": 11,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_14_c_a",
+      "snapshot_hour_irish": "2026-12-15 21:00",
+      "eligible_pairs": 14,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_15_c_a",
+      "snapshot_hour_irish": "2026-12-15 21:00",
+      "eligible_pairs": 14,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_23_a",
+      "snapshot_hour_irish": "2026-12-15 21:00",
+      "eligible_pairs": 10,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_27_c_a",
+      "snapshot_hour_irish": "2026-12-15 21:00",
+      "eligible_pairs": 10,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_37_c_a",
+      "snapshot_hour_irish": "2026-12-15 21:00",
+      "eligible_pairs": 6,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_39A_c_a",
+      "snapshot_hour_irish": "2026-12-15 21:00",
+      "eligible_pairs": 14,
+      "watch_pairs": 1,
+      "intervene_pairs": 0,
+      "watch_rate": 0.07142857142857142,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_43_c_a",
+      "snapshot_hour_irish": "2026-12-15 21:00",
+      "eligible_pairs": 3,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_E1_a",
+      "snapshot_hour_irish": "2026-12-15 21:00",
+      "eligible_pairs": 17,
+      "watch_pairs": 3,
+      "intervene_pairs": 2,
+      "watch_rate": 0.17647058823529413,
+      "intervene_rate": 0.11764705882352941
+    },
+    {
+      "route_id": "1_E2_a",
+      "snapshot_hour_irish": "2026-12-15 21:00",
+      "eligible_pairs": 19,
+      "watch_pairs": 1,
+      "intervene_pairs": 0,
+      "watch_rate": 0.05263157894736842,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_F1_a",
+      "snapshot_hour_irish": "2026-12-15 21:00",
+      "eligible_pairs": 13,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_H1_c_a",
+      "snapshot_hour_irish": "2026-12-15 21:00",
+      "eligible_pairs": 14,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_L25",
+      "snapshot_hour_irish": "2026-12-15 21:00",
+      "eligible_pairs": 14,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_130_c_a",
+      "snapshot_hour_irish": "2026-12-15 22:00",
+      "eligible_pairs": 7,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_14_c_a",
+      "snapshot_hour_irish": "2026-12-15 22:00",
+      "eligible_pairs": 10,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_15_c_a",
+      "snapshot_hour_irish": "2026-12-15 22:00",
+      "eligible_pairs": 12,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_23_a",
+      "snapshot_hour_irish": "2026-12-15 22:00",
+      "eligible_pairs": 7,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_27_c_a",
+      "snapshot_hour_irish": "2026-12-15 22:00",
+      "eligible_pairs": 6,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_37_c_a",
+      "snapshot_hour_irish": "2026-12-15 22:00",
+      "eligible_pairs": 6,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_39A_c_a",
+      "snapshot_hour_irish": "2026-12-15 22:00",
+      "eligible_pairs": 10,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_43_c_a",
+      "snapshot_hour_irish": "2026-12-15 22:00",
+      "eligible_pairs": 2,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_E1_a",
+      "snapshot_hour_irish": "2026-12-15 22:00",
+      "eligible_pairs": 6,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_E2_a",
+      "snapshot_hour_irish": "2026-12-15 22:00",
+      "eligible_pairs": 11,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_F1_a",
+      "snapshot_hour_irish": "2026-12-15 22:00",
+      "eligible_pairs": 7,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_H1_c_a",
+      "snapshot_hour_irish": "2026-12-15 22:00",
+      "eligible_pairs": 7,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    },
+    {
+      "route_id": "1_L25",
+      "snapshot_hour_irish": "2026-12-15 22:00",
+      "eligible_pairs": 8,
+      "watch_pairs": 0,
+      "intervene_pairs": 0,
+      "watch_rate": 0.0,
+      "intervene_rate": 0.0
+    }
+  ],
+  "simultaneous_intervene_routes_all_routes": {
+    "eligible_snapshots": 958,
+    "median": 0.0,
+    "p90": 3.0,
+    "maximum": 8,
+    "positive_snapshots": 453
+  },
+  "validated_keys": 209034,
+  "future_facing_keys": 167377,
+  "caveats": [
+    "Rates are observed proportions over uneven exposure, not probabilities of future events.",
+    "Hourly counts are date-specific, not evidence of recurring patterns.",
+    "Possible overtaking is excluded from ordinary risk counts.",
+    "Route 43 has fewer than 100 eligible pairs; its historical rate has greater sampling uncertainty."
+  ]
+}

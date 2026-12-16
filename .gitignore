@@ -1,0 +1,35 @@
+﻿# Local collection data and SQLite temporary files
+Data/collection/
+*.sqlite3-journal
+*.sqlite3-wal
+*.sqlite3-shm
+.env
+.env.*
+__pycache__/
+
+# Fixed validation snapshots
+Data/validation_snapshots/
+application/.cache/
+
+# Default deny: only these deployment assets can be added normally.
+/*
+!/.gitignore
+!/render.yaml
+!/requirements.txt
+!/.github/
+/.github/*
+!/.github/workflows/
+/.github/workflows/*
+!/.github/workflows/pages.yml
+!/application/
+/application/*
+!/application/index.html
+!/application/app.js
+!/application/style.css
+!/application/config.js
+!/application/historical_summary.json
+!/application/server.py
+!/application/deployment_guard.py
+!/application/test_app.py
+!/application/test_deployment_guard.py
+!/application/test_gemini_ui.cjs

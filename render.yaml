@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: dublin-bus-decision-api
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python application/server.py
+    healthCheckPath: /health
+    envVars:
+      - key: APP_MODE
+        value: public
+      - key: ALLOWED_ORIGIN
+        sync: false
+      - key: NTA_API_KEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: UPSTASH_REDIS_REST_URL
+        sync: false
+      - key: UPSTASH_REDIS_REST_TOKEN
+        sync: false
