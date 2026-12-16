@@ -9,10 +9,10 @@ function node(id) {
 }
 const route = {route_id:'1_43_c_a',name:'43',status:'Normal',eligible_pairs:1,intervene_pairs:0,allocated:false,rehearsal:false,min_gap_seconds:null,overtakes:0,notes:'',settings_origin:'fictional',problems:[],history:{intervene_pairs:2,eligible_pairs:39,intervene_rate:2/39,small_sample:true}};
 const plan={routes:[route],capacity:3,stale:false,snapshot:1797321486};
-const historical={routes:[route.history],hourly_all_routes:[]};
-let responseMode='success',explainCalls=0,posted=null;
+const historical={routes:[{...route.history,route_name:'43'}],hourly_all_routes:[{snapshot_hour_irish:'2026-12-15 09:00',intervene_pairs:2,eligible_pairs:10,intervene_rate:0.2}]};
+let responseMode='success',explainCalls=0,posted=null,planCalls=0,planMode='success';
 const context={window:{APP_API_BASE:''},document:{querySelector:node,querySelectorAll:()=>[],createElement:()=>node('made-'+Math.random())},console,Date,RegExp,Promise,fetch:async(url,options)=>{
- if(url==='/api/plan')return {ok:true,json:async()=>({actual:plan,simulation:plan,cached:false})};
+ if(url==='/api/plan'){planCalls++;if(planMode==='busy')return {ok:false,status:503,json:async()=>({error:'Service busy; retry shortly'})};return {ok:true,json:async()=>({actual:plan,simulation:plan,cached:false})}}
  if(url==='historical_summary.json')return {ok:true,json:async()=>historical};
  if(url==='/api/explain'){
   explainCalls++;posted=JSON.parse(options.body);
@@ -34,4 +34,13 @@ vm.createContext(context);vm.runInContext(fs.readFileSync(require('path').join(_
   else assert(node('#ai').textContent.includes('unavailable'));
  }
  assert.strictEqual(explainCalls,4);console.log('PASS: submitted question calls Gemini endpoint and renders success, provider, HTTP and network results');
+ planMode='busy';const before=planCalls;
+ for(const [question,expected] of [['Which routes exhibited the highest proportion of predicted bunching historically?','Historical Intervene proportion'],['During which operating hours were predicted bunching risks most prevalent?','Highest observed feed hour']]){
+  node('#question').value=question;await node('#question-form').onsubmit({preventDefault(){}});assert(node('#answer').textContent.includes(expected));
+ }
+ assert.strictEqual(planCalls,before,'Historical questions must not request the live plan');
+ node('#question').value='Which routes need priority attention now?';await node('#question-form').onsubmit({preventDefault(){}});assert(node('#answer').textContent.includes('Service busy; retry shortly'));
+ planMode='success';node('#question').value='Which routes need priority attention now?';await node('#question-form').onsubmit({preventDefault(){}});assert(node('#answer').textContent.includes('Current route recommendations'));
+ const count=planCalls;await vm.runInContext('Promise.all([load(),load()])',context);assert.strictEqual(planCalls,count+1,'Overlapping refreshes should share one plan request');
+ console.log('PASS: three business questions; historical answers survive plan failure and live errors remain visible');
 })().catch(err=>{console.error(err);process.exitCode=1});
