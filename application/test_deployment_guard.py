@@ -1,4 +1,4 @@
-import io, json, os, threading, time, unittest, urllib.error, urllib.request
+import contextlib, io, json, os, threading, time, unittest, urllib.error, urllib.request
 from types import SimpleNamespace
 from unittest.mock import Mock, patch
 import deployment_guard as guard
@@ -27,6 +27,31 @@ class Guard(unittest.TestCase):
    with self.assertRaisesRegex(RuntimeError,'Shared guard unavailable'):guard.acquire_nta()
   with patch.dict(os.environ,env,clear=True),patch.object(guard.urllib.request,'build_opener',return_value=SimpleNamespace(open=Mock(side_effect=OSError('fixture-token')))):
    with self.assertRaisesRegex(RuntimeError,'Shared guard unavailable'):guard.acquire_nta()
+ def test_diagnostics_are_categorized_and_do_not_disclose_secrets(self):
+  env={'UPSTASH_REDIS_REST_URL':'https://example.upstash.io','UPSTASH_REDIS_REST_TOKEN':'fixture-token'}
+  cases=[
+   (urllib.error.HTTPError('https://secret.example',401,'fixture-token',{},None),'authentication_failure'),
+   (urllib.error.HTTPError('https://secret.example',403,'fixture-token',{},None),'authentication_failure'),
+   (urllib.error.HTTPError('https://secret.example',400,'fixture-token',{},None),'redis_command_failure'),
+   (urllib.error.URLError('fixture-token'),'connection_failure'),
+   (io.BytesIO(b'{"error":"fixture-token"}'),'redis_command_failure'),
+   (io.BytesIO(b'{"unexpected":"fixture-token"}'),'unexpected_response_format'),
+   (io.BytesIO(b'["fixture-token"]'),'unexpected_response_format'),
+   (io.BytesIO(b'not json fixture-token'),'unexpected_response_format'),
+  ]
+  for result,category in cases:
+   with self.subTest(category=category),patch.dict(os.environ,env,clear=True):
+    opener=Mock(side_effect=result) if isinstance(result,Exception) else Mock(return_value=result)
+    log=io.StringIO()
+    with patch.object(guard.urllib.request,'build_opener',return_value=SimpleNamespace(open=opener)),contextlib.redirect_stdout(log):
+     with self.assertRaisesRegex(RuntimeError,'^Shared guard unavailable$'):guard.command('EVAL','fixture-token')
+    self.assertEqual(log.getvalue().strip(),'Shared guard failure: '+category)
+    self.assertNotIn('fixture-token',log.getvalue())
+  for config in ({},{'UPSTASH_REDIS_REST_URL':'https://evil.example','UPSTASH_REDIS_REST_TOKEN':'fixture-token'}):
+   log=io.StringIO()
+   with patch.dict(os.environ,config,clear=True),contextlib.redirect_stdout(log):
+    with self.assertRaises(RuntimeError):guard.command('PING')
+   self.assertEqual(log.getvalue().strip(),'Shared guard failure: invalid_url_or_missing_credentials')
  def test_unavailable_shared_lease_never_calls_nta(self):
   with patch.object(server,'PUBLIC',True),patch.dict(os.environ,{'NTA_API_KEY':'fixture'},clear=True),patch.dict(server.cache,{'next':0,'feed':None,'error':None}),patch.object(guard,'acquire_nta',side_effect=RuntimeError('down')),patch.object(server.urllib.request,'build_opener') as opener:
    feed,error,_=server.realtime();self.assertIsNone(feed);self.assertIn('suspended',error);opener.assert_not_called()
