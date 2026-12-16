@@ -10,6 +10,14 @@ def settings():
  return [{'route_id':k,'route_name':v['route_name'],'review_allowed':'1','review_slots':'3','notes':'','rehearsal_live_pairs':'','rehearsal_review_allowed':'','settings_origin':'fictional'} for k,v in server.HIST.items()]
 
 class Policy(unittest.TestCase):
+ def test_both_rehearsal_controls_preserve_actual(self):
+  rows=settings();now=int(time.time());route=rows[0]['route_id'];obs={route:[pair('x',500)]}
+  rows[0]['rehearsal_live_pairs']='5';rows[0]['rehearsal_review_allowed']='1'
+  actual=server.plan(rows,obs,now,now,rehearsal=False)['routes'][0];simulation=server.plan(rows,obs,now,now,rehearsal=True)['routes'][0]
+  self.assertEqual((actual['status'],actual['intervene_pairs'],actual['allocated']),('Normal',0,False))
+  self.assertEqual((simulation['status'],simulation['intervene_pairs'],simulation['allocated']),('Intervene Now',5,True))
+  rows[0]['rehearsal_review_allowed']='0';held=server.plan(rows,obs,now,now,rehearsal=True)['routes'][0]
+  self.assertEqual((held['status'],held['intervene_pairs'],held['allocated']),('Intervene Now',5,False))
  def test_timetable_prepared_before_live_feed(self):
   calls=[];sheet=Path(__file__).with_name('sheet_template.csv').read_bytes()
   def prepared(*args):calls.append('timetable');return 'fixture.zip'
