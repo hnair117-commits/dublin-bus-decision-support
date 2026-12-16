@@ -1,2 +1,2 @@
-// Leave empty for the local server. Before deployment, set the public HTTPS backend origin.
-window.APP_API_BASE = '';
+// Public backend origin; credentials remain on the server.
+window.APP_API_BASE = 'https://dublin-bus-decision-api.onrender.com';
