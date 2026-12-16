@@ -68,7 +68,7 @@ def origin(date):
  d=dt.datetime.strptime(date,'%Y%m%d').replace(hour=12,tzinfo=TZ)
  return int(d.timestamp())-43200
 
-def parse_static(path,dates,route_ids):
+def parse_static(path,dates,route_ids,wanted=None,wanted_groups=None):
  """Use full active timetable for adjacency, including services missing from feed."""
  with zipfile.ZipFile(path) as z:
   def reader(n):return csv.DictReader(io.TextIOWrapper(z.open(n),encoding='utf-8-sig',newline=''))
@@ -90,30 +90,32 @@ def parse_static(path,dates,route_ids):
   services={t['service_id'] for t in trips.values()}
   service_dates={s:[d for d in dates if active(s,d)] for s in services}
   active_dates={tid:service_dates[t['service_id']] for tid,t in trips.items() if tid not in dup}
-  stops=defaultdict(list);first={}
+  groups=defaultdict(list);lookup={};ambig=set();first={}
+  bases={d:origin(d) for d in dates}
   for r in reader('stop_times.txt'):
    tid=r['trip_id']; seq=number(r['stop_sequence'])
    if not active_dates.get(tid) or seq is None:continue
-   stops[tid].append((r['stop_sequence'],r['stop_id'],r['arrival_time']))
    if tid not in first or seq<first[tid][0]:first[tid]=(seq,r['departure_time'])
-  groups=defaultdict(list); lookup={};ambig=set()
-  for tid,items in stops.items():
    t=trips[tid]
    for d in active_dates[tid]:
-    base=origin(d)
-    for sequence,stop,arrival in items:
-     sec=seconds(arrival); key=(d,tid,sequence)
-     rec={'route':t['route_id'],'direction':t['direction_id'],'stop':stop,'start':first[tid][1],'scheduled':base+sec if sec is not None else None}
+    sequence=r['stop_sequence'];stop=r['stop_id'];key=(d,tid,sequence);group=(d,t['route_id'],t['direction_id'],stop)
+    if wanted is not None and key not in wanted and group not in wanted_groups:continue
+    sec=seconds(r['arrival_time']);scheduled=bases[d]+sec if sec is not None else None
+    if wanted is None or key in wanted:
+     rec={'route':t['route_id'],'direction':t['direction_id'],'stop':stop,'scheduled':scheduled}
      if key in lookup:ambig.add(key)
-     lookup[key]=rec;groups[(d,t['route_id'],t['direction_id'],stop)].append((rec['scheduled'],tid,sequence,rec['start']))
+     lookup[key]=rec
+    if wanted_groups is None or group in wanted_groups:groups[group].append((scheduled,tid,sequence))
+  for key,rec in lookup.items():rec['start']=first[key[1]][1]
   pairs=[]
   for (d,route,direction,stop),visits in groups.items():
    if any(v[0] is None for v in visits):continue
    visits.sort()
    for i,(a,b) in enumerate(zip(visits,visits[1:])):
     if a[0]>=b[0] or a[1]==b[1] or (i>0 and visits[i-1][0]==a[0]) or (i+2<len(visits) and visits[i+2][0]==b[0]):continue
-    if (d,a[1],a[2]) in ambig or (d,b[1],b[2]) in ambig:continue
-    pairs.append((d,route,direction,stop,a,b))
+    ka=(d,a[1],a[2]);kb=(d,b[1],b[2])
+    if ka in ambig or kb in ambig or (wanted is not None and (ka not in wanted or kb not in wanted)):continue
+    pairs.append((d,route,direction,stop,(*a,first[a[1]][1]),(*b,first[b[1]][1])))
   for k in ambig:lookup.pop(k,None)
   return lookup,pairs,dates
 
@@ -125,11 +127,19 @@ def calculate(feed,path,route_ids):
   t=(e.get('trip_update') or {}).get('trip') or {}; d=str(t.get('start_date') or '')
   try:dt.datetime.strptime(d,'%Y%m%d'); dates.add(d)
   except ValueError:pass
- index_key=(str(path),tuple(sorted(dates)),tuple(sorted(route_ids)))
+ wanted=set();wanted_groups=set()
+ for e in feed.get('entity',[]):
+  u=e.get('trip_update') or {};t=u.get('trip') or {};route=str(t.get('route_id') or '')
+  if route not in route_ids:continue
+  d=str(t.get('start_date') or '');tid=str(t.get('trip_id') or '');direction=str(t.get('direction_id',''))
+  for st in u.get('stop_time_update') or []:
+   wanted.add((d,tid,str(st.get('stop_sequence',''))))
+   wanted_groups.add((d,route,direction,str(st.get('stop_id',''))))
+ index_key=(str(path),tuple(sorted(dates)),tuple(sorted(route_ids)),frozenset(wanted),frozenset(wanted_groups))
  with index_lock:
   if index_key not in index_cache:
    index_cache.clear()
-   with stage('static_index'):index_cache[index_key]=parse_static(path,dates,route_ids)
+   with stage('static_index'):index_cache[index_key]=parse_static(path,dates,route_ids,wanted,wanted_groups)
   lookup,pairs,valid_dates=index_cache[index_key]
  candidates={};duplicate=set()
  for entity in feed.get('entity',[]):
