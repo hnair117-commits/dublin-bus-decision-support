@@ -1,5 +1,5 @@
 """Local development backend. Secrets are read only from environment variables."""
-import csv, datetime as dt, email.utils, io, json, os, shutil, threading, time, urllib.error, urllib.parse, urllib.request, zipfile
+import csv, datetime as dt, email.utils, hashlib, io, json, os, shutil, threading, time, urllib.error, urllib.parse, urllib.request, zipfile
 from contextlib import contextmanager
 from collections import defaultdict
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -19,6 +19,7 @@ index_lock=threading.Lock(); index_cache={}
 PUBLIC=os.environ.get('APP_MODE','local')=='public'
 PLAN_GATE=threading.BoundedSemaphore(1)
 RATE_PATH=ROOT/'.cache'/'next_request.txt'
+prep_lock=threading.Lock();prep={'day':None,'state':'idle'}
 @contextmanager
 def stage(name):
  start=time.monotonic()
@@ -67,6 +68,53 @@ def seconds(x):
 def origin(date):
  d=dt.datetime.strptime(date,'%Y%m%d').replace(hour=12,tzinfo=TZ)
  return int(d.timestamp())-43200
+
+def timetable_index(path,route_ids):
+ """Build a reusable route-filtered archive without changing the timetable order."""
+ path=Path(path);folder=ROOT/'.cache';folder.mkdir(exist_ok=True)
+ stat=path.stat();identity=(str(path.resolve())+'|'+str(stat.st_size)+'|'+str(stat.st_mtime_ns)+'|'+','.join(sorted(route_ids))+'|v1').encode()
+ target=folder/('timetable_'+hashlib.sha256(identity).hexdigest()+'.zip')
+ if target.exists():return target
+ temp=target.with_suffix('.tmp')
+ try:
+  with stage('route_index_build'),zipfile.ZipFile(path) as source,zipfile.ZipFile(temp,'w',compression=zipfile.ZIP_STORED,allowZip64=True) as dest:
+   for name in ('feed_info.txt','calendar.txt','calendar_dates.txt'):
+    with source.open(name) as inp,dest.open(name,'w') as out:shutil.copyfileobj(inp,out,1024*1024)
+   with source.open('trips.txt') as inp:
+    reader=csv.DictReader(io.TextIOWrapper(inp,encoding='utf-8-sig',newline='')); trips=set()
+    with dest.open('trips.txt','w') as binary:
+     with io.TextIOWrapper(binary,encoding='utf-8',newline='',write_through=True) as out:
+      writer=csv.DictWriter(out,fieldnames=reader.fieldnames);writer.writeheader()
+      for row in reader:
+       if row['route_id'] in route_ids:trips.add(row['trip_id']);writer.writerow(row)
+   with source.open('stop_times.txt') as inp:
+    reader=csv.DictReader(io.TextIOWrapper(inp,encoding='utf-8-sig',newline=''))
+    with dest.open('stop_times.txt','w') as binary:
+     with io.TextIOWrapper(binary,encoding='utf-8',newline='') as out:
+      writer=csv.DictWriter(out,fieldnames=reader.fieldnames);writer.writeheader()
+      for row in reader:
+       if row['trip_id'] in trips:writer.writerow(row)
+  temp.replace(target)
+ finally:temp.unlink(missing_ok=True)
+ return target
+
+def prepare_timetable():
+ day=dt.datetime.now(TZ).date().isoformat()
+ with prep_lock:
+  if prep['day']==day and prep['state']=='ready':return 'ready'
+  if prep['day']==day and prep['state']=='preparing':return 'preparing'
+  if prep['day']==day and prep['state']=='unavailable':
+   prep['state']='idle';return 'unavailable'
+  prep.update(day=day,state='preparing')
+  def worker():
+   try:
+    timetable_index(static_file(),set(HIST));state='ready'
+   except Exception:
+    print('timetable preparation failed',flush=True);state='unavailable'
+   with prep_lock:
+    if prep['day']==day:prep['state']=state
+  threading.Thread(target=worker,daemon=True).start()
+  return 'preparing'
 
 def parse_static(path,dates,route_ids,wanted=None,wanted_groups=None):
  """Use full active timetable for adjacency, including services missing from feed."""
@@ -122,6 +170,8 @@ def parse_static(path,dates,route_ids,wanted=None,wanted_groups=None):
 def calculate(feed,path,route_ids):
  snapshot=number((feed.get('header') or {}).get('timestamp'))
  if not snapshot or snapshot>time.time()+30:raise ValueError('Missing or future feed timestamp')
+ path=Path(path)
+ if path.parent!=ROOT/'.cache' or not path.name.startswith('timetable_'):path=timetable_index(path,route_ids)
  dates=set()
  for e in feed.get('entity',[]):
   t=(e.get('trip_update') or {}).get('trip') or {}; d=str(t.get('start_date') or '')
@@ -253,11 +303,11 @@ def static_file():
 
 def build_plan():
  with stage('sheet'):rows=sheet_rows(get(SHEET))
+ with stage('timetable_file'):path=timetable_index(static_file(),set(HIST))
  with stage('realtime'):feed,error,cached=realtime()
  calculated={};over={};snapshot=None;dates=[];static_error=None
  if feed:
   try:
-   with stage('timetable_file'):path=static_file()
    with stage('matching'):snapshot,calculated,over,dates=calculate(feed,path,set(HIST))
   except Exception:static_error='Timetable matching unavailable; recommendations suspended'
  with stage('recommendations'):
@@ -320,6 +370,9 @@ class Handler(BaseHTTPRequestHandler):
     try:
      if not deployment_guard.budget('plan',12,60):return self.send(429,b'{"error":"Request limit reached; try again later"}')
     except RuntimeError:return self.send(503,b'{"error":"Shared protection unavailable; decisions suspended"}')
+   ready=prepare_timetable()
+   if ready=='preparing':return self.send(503,b'{"error":"Preparing the timetable. Please wait a few minutes, then refresh; no decision is available yet."}')
+   if ready!='ready':return self.send(503,b'{"error":"Timetable preparation failed. Refresh to retry; no decision is available yet."}')
    if not PLAN_GATE.acquire(blocking=False):return self.send(503,b'{"error":"Service busy; retry shortly"}')
    try:self.send(200,json.dumps(build_plan()).encode())
    except Exception:self.send(503,json.dumps({'error':'Sheet unavailable or invalid; decisions suspended'}).encode())

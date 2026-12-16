@@ -7,7 +7,7 @@ async function load(){
  $('#refresh').disabled=true;$('#status').textContent='Checking the Sheet and live feed…';
  try{
   const [response,h]=await Promise.all([fetch(API+'/api/plan',{cache:'no-store'}),history?Promise.resolve(null):fetch('historical_summary.json')]);
-  if(!response.ok)throw Error('The published Sheet or local decision service is unavailable. Recommendations are suspended.');
+  if(!response.ok){let detail;try{detail=(await response.json()).error}catch(_){}throw Error(detail||'The published Sheet or decision service is unavailable. Recommendations are suspended.')}
   latest=await response.json();if(h){if(!h.ok)throw Error('Historical summary unavailable.');history=await h.json()}
   render();return true;
  }catch(e){latest=null;$('#status').textContent=e.message;$('#routes').replaceChildren();const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=5;td.textContent='Data unavailable. No route has been classified or allocated.';tr.append(td);$('#routes').append(tr);for(const id of ['attention','slots','allocated','feedtime'])$('#'+id).textContent='—';$('#cache').textContent='Source unavailable';return false}

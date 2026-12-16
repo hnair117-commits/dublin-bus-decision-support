@@ -10,6 +10,12 @@ def settings():
  return [{'route_id':k,'route_name':v['route_name'],'review_allowed':'1','review_slots':'3','notes':'','rehearsal_live_pairs':'','rehearsal_review_allowed':'','settings_origin':'fictional'} for k,v in server.HIST.items()]
 
 class Policy(unittest.TestCase):
+ def test_timetable_prepared_before_live_feed(self):
+  calls=[];sheet=Path(__file__).with_name('sheet_template.csv').read_bytes()
+  def prepared(*args):calls.append('timetable');return 'fixture.zip'
+  def live():calls.append('live');return None,'unavailable',False
+  with patch.object(server,'get',return_value=sheet),patch.object(server,'static_file',return_value='source.zip'),patch.object(server,'timetable_index',side_effect=prepared),patch.object(server,'realtime',side_effect=live):server.build_plan()
+  self.assertEqual(calls,['timetable','live'])
  def test_levels_dedup_capacity_history_and_hold(self):
   rows=settings();now=int(time.time()); observations={}
   for row in rows[:5]:observations[row['route_id']]=[pair('a',180),pair('a',180,stop='T')]
@@ -39,13 +45,25 @@ class Policy(unittest.TestCase):
   self.assertEqual(result['routes'][0]['status'],'Invalid settings');self.assertFalse(result['routes'][0]['allocated'])
  def test_service_plan_with_sources_mocked(self):
   sheet=Path(__file__).with_name('sheet_template.csv').read_bytes();now=int(time.time())
-  with patch.object(server,'get',return_value=sheet),patch.object(server,'realtime',return_value=({'header':{'timestamp':now}},None,False)),patch.object(server,'static_file',return_value='fixture.zip'),patch.object(server,'calculate',return_value=(now,{'1_43_c_a':[pair('t',180)]},{},['20261215'])):
+  with patch.object(server,'get',return_value=sheet),patch.object(server,'realtime',return_value=({'header':{'timestamp':now}},None,False)),patch.object(server,'static_file',return_value='fixture.zip'),patch.object(server,'timetable_index',return_value='fixture.zip'),patch.object(server,'calculate',return_value=(now,{'1_43_c_a':[pair('t',180)]},{},['20261215'])):
    out=server.build_plan()
   self.assertEqual(len(out['actual']['routes']),13)
   route=next(x for x in out['actual']['routes'] if x['route_id']=='1_43_c_a')
   self.assertEqual(route['status'],'Intervene Now');self.assertTrue(route['allocated']);self.assertTrue(route['history']['small_sample'])
 
 class Matching(unittest.TestCase):
+ def test_route_index_reused(self):
+  with tempfile.TemporaryDirectory() as d:
+   root=Path(d);source=root/'source.zip'
+   with zipfile.ZipFile(source,'w') as z:
+    for name in ('feed_info.txt','calendar.txt','calendar_dates.txt'):z.writestr(name,'header\n')
+    z.writestr('trips.txt','route_id,trip_id\n1_43_c_a,T1\nother,T2\n')
+    z.writestr('stop_times.txt','trip_id,stop_sequence\nT1,1\nT2,1\n')
+   with patch.object(server,'ROOT',root):
+    first=server.timetable_index(source,{'1_43_c_a'})
+    with patch.object(server.zipfile,'ZipFile',side_effect=AssertionError('unexpected rebuild')):second=server.timetable_index(source,{'1_43_c_a'})
+    self.assertEqual(first,second)
+    with zipfile.ZipFile(first) as z:self.assertNotIn(b'T2',z.read('stop_times.txt'))
  def test_static_download_streams_and_rejects_corruption(self):
   with tempfile.TemporaryDirectory() as d:
    data=io.BytesIO()
