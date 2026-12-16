@@ -1,5 +1,5 @@
 'use strict';
-const $=s=>document.querySelector(s);let latest=null,history=null,loading=null,historyLoading=null;
+const $=s=>document.querySelector(s);let latest=null,history=null,loading=null,historyLoading=null,questionSerial=0,refreshQueue=Promise.resolve();
 const API=(window.APP_API_BASE||'').replace(/\/$/,'');
 const pct=x=>(100*x).toFixed(2)+'%';
 const time=x=>x?new Date(x*1000).toLocaleString('en-IE',{timeZone:'Europe/Dublin',dateStyle:'medium',timeStyle:'medium'}):'Unavailable';
@@ -11,6 +11,20 @@ function loadHistory(){
 function load(){
  if(!loading)loading=loadOnce().finally(()=>{loading=null});
  return loading;
+}
+function refreshHistoricalInputs(serial){
+ const status=$('#question-refresh');status.hidden=false;status.textContent='Sheet and NTA refresh pending. The historical answer does not depend on this refresh.';
+ refreshQueue=refreshQueue.catch(()=>{}).then(async()=>{
+  if(loading)await loading;
+  const ok=await load();
+  if(serial!==questionSerial)return;
+  if(!ok){status.textContent='Sheet and live-input refresh failed or is unavailable: '+$('#status').textContent;return}
+  const snapshot=latest.simulation.snapshot,stale=latest.simulation.stale;
+  let live;
+  if(latest.feed_error||!snapshot)live='NTA feed unavailable'+(latest.feed_error?': '+latest.feed_error:'')+(snapshot?'; cached feed timestamp '+time(snapshot)+(stale?' (stale)':' (within freshness limit)'):'');
+  else live=(latest.cached?'NTA feed cached':'NTA feed retrieved')+'; feed timestamp '+time(snapshot)+(stale?' (stale)':' (fresh)');
+  status.textContent='Sheet refreshed; '+live+'.'+(latest.static_error?' '+latest.static_error:'');
+ });
 }
 async function loadOnce(){
  $('#refresh').disabled=true;$('#status').textContent='Checking the Sheet and live feed…';
@@ -48,6 +62,6 @@ function answer(q){
  return 'I can explain current route priorities, an individual route, historical route proportions, historical feed hours, or Sheet rehearsal values. Other questions are outside scope.';
 }
 $('#refresh').onclick=load;
-$('#question-form').onsubmit=async e=>{e.preventDefault();const q=$('#question').value.trim();if(!q)return;$('#answer').textContent='Checking the latest data…';$('#ai').hidden=false;$('#ai').textContent='AI explanation: waiting for the calculated answer…';const t=q.toLowerCase(),historical=!/(?:staff|salary|driver|accident|actual arrival|confirmed|fare|ticket)/.test(t)&&/(?:hour|time of day|operating time|histor|past|previous|highest proportion)/.test(t);if(historical){try{await loadHistory()}catch(_){$('#answer').textContent='Historical summary unavailable.';$('#ai').textContent='AI explanation unavailable because the calculated answer is unavailable.';return}}else if(!await load()){ $('#answer').textContent=$('#status').textContent+' No decision is available.';$('#ai').textContent='AI explanation unavailable because the calculated answer is unavailable.';return}const result=answer(q);$('#answer').textContent=result;$('#ai').textContent='AI explanation: contacting Gemini…';try{const res=await fetch(API+'/api/explain',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q,answer:result})});if(!res.ok){$('#ai').textContent=`AI explanation unavailable: the service returned HTTP ${res.status}. The calculated answer above is still available.`;return}const data=await res.json();if(data.status==='ok'&&data.explanation){$('#ai').textContent='AI explanation ('+(data.model||'Gemini')+'; verify against the calculated answer above):\n'+data.explanation}else{$('#ai').textContent='AI explanation unavailable: '+(data.message||'The service did not provide a reason.')+' The calculated answer above is still available.'}}catch(_){$('#ai').textContent='AI explanation unavailable: the browser could not reach the explanation service. The calculated answer above is still available.'}};
+$('#question-form').onsubmit=async e=>{e.preventDefault();const q=$('#question').value.trim();if(!q)return;const serial=++questionSerial;$('#question-refresh').hidden=true;$('#answer').textContent='Checking the latest data…';$('#ai').hidden=false;$('#ai').textContent='AI explanation: waiting for the calculated answer…';const t=q.toLowerCase(),historical=!/(?:staff|salary|driver|accident|actual arrival|confirmed|fare|ticket)/.test(t)&&/(?:hour|time of day|operating time|histor|past|previous|highest proportion)/.test(t);if(historical){refreshHistoricalInputs(serial);try{await loadHistory()}catch(_){$('#answer').textContent='Historical summary unavailable.';$('#ai').textContent='AI explanation unavailable because the calculated answer is unavailable.';return}}else if(!await load()){ $('#answer').textContent=$('#status').textContent+' No decision is available.';$('#ai').textContent='AI explanation unavailable because the calculated answer is unavailable.';return}const result=answer(q);$('#answer').textContent=result;$('#ai').textContent='AI explanation: contacting Gemini…';try{const res=await fetch(API+'/api/explain',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q,answer:result})});if(!res.ok){$('#ai').textContent=`AI explanation unavailable: the service returned HTTP ${res.status}. The calculated answer above is still available.`;return}const data=await res.json();if(data.status==='ok'&&data.explanation){$('#ai').textContent='AI explanation ('+(data.model||'Gemini')+'; verify against the calculated answer above):\n'+data.explanation}else{$('#ai').textContent='AI explanation unavailable: '+(data.message||'The service did not provide a reason.')+' The calculated answer above is still available.'}}catch(_){$('#ai').textContent='AI explanation unavailable: the browser could not reach the explanation service. The calculated answer above is still available.'}};
 document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{$('#question').value=b.dataset.q;$('#question-form').requestSubmit()});
 load();
